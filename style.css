@@ -1,0 +1,167 @@
+/* Forest Health in the Southern Rocky Mountains: site styles */
+
+:root {
+  --ink: #3a281c;
+  --paper: #f3ebdc;
+  --panel: #faf5ea;
+  --line: #dccfb6;
+  --muted: #6b5844;
+  --banner: #4a3324;
+  --banner-ink: #f8efdf;
+  --beetle: #c24e00;
+  --burn: #5e3a28;
+  --monitor: #1b6f8a;
+  --focus: #0b5c8f;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1e6d6;
+    --paper: #1f1611;
+    --panel: #2a1f18;
+    --line: #4a392c;
+    --muted: #c4ad94;
+    --banner: #150e0a;
+    --focus: #f0b35a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+aside {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  z-index: 2;
+}
+header.top {
+  grid-column: 1 / -1;
+  background: var(--banner); color: var(--banner-ink);
+  padding: 16px 24px; border-bottom: 4px solid var(--beetle);
+}
+h1 { font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+header.top p { margin: 4px 0 0; font-size: 0.95rem; opacity: .85; }
+.intro { padding: 16px 20px 12px; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+
+.controls { padding: 0 20px 14px; border-bottom: 1px solid var(--line); }
+.search {
+  width: 100%; font: inherit; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--paper); color: var(--ink);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 2px solid var(--c, var(--ink)); color: var(--ink);
+  background: transparent;
+}
+.chip[aria-pressed="true"] { background: var(--c, var(--ink)); color: #fff; }
+.chip.all { --c: var(--ink); }
+.chip.all[aria-pressed="true"] { color: var(--paper); }
+.chip[aria-pressed="false"] { opacity: .75; text-decoration: line-through; text-decoration-thickness: 1px; }
+
+.count { padding: 10px 20px; font-size: 0.85rem; color: var(--muted); }
+ul { list-style: none; margin: 0; padding: 0 0 12px; overflow-y: auto; flex: 1; }
+li button {
+  width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: none; border: 0; border-left: 5px solid var(--c);
+  padding: 12px 20px 12px 15px; display: block;
+}
+li button:hover, li button[aria-current="true"] { background: var(--paper); }
+li strong { display: block; font-size: 1.02rem; }
+li span { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.empty { padding: 20px; color: var(--muted); line-height: 1.4; }
+
+main { position: relative; min-height: 0; }
+#map { position: absolute; inset: 0; background: var(--paper); }
+.tools {
+  position: absolute; top: 12px; right: 12px; z-index: 500;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tools button {
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.tools button:hover { border-color: var(--ink); }
+
+.pin {
+  width: 26px; height: 26px; border-radius: 50% 50% 50% 0;
+  background: var(--c); border: 3px solid #fff;
+  transform: rotate(-45deg); box-shadow: 0 2px 5px rgba(0,0,0,.4);
+}
+.pin.active { outline: 3px solid var(--focus); }
+.pin span { display: block; transform: rotate(45deg); color: #fff; text-align: center; line-height: 20px; font-size: 12px; font-weight: 800; }
+.leaflet-popup-content { font-family: var(--font); margin: 14px 16px; line-height: 1.4; }
+.leaflet-popup-content strong { font-size: 1.05rem; }
+.leaflet-popup-content, .leaflet-popup-content a { color: #3a281c; }
+.leaflet-popup-content a { color: #0b5c8f; font-weight: 600; }
+
+@media (max-width: 760px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto auto 52vh minmax(0, 1fr); }
+  header.top { padding: 12px 16px; }
+  header.top p { display: none; }
+  aside { order: 3; border-right: 0; border-top: 1px solid var(--line); }
+  main { order: 2; }
+  .intro { display: none; }
+  .controls { padding: 0 16px 10px; }
+  .count, li button { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---------- Section navigation ---------- */
+header.top h1 a { color: inherit; text-decoration: none; }
+.sections {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.sections a {
+  text-align: center; text-decoration: none; font-weight: 600;
+  color: var(--ink); border: 2px solid var(--ink); border-radius: 8px;
+  padding: 9px 8px;
+}
+.sections a:hover { background: var(--paper); }
+.sections a[aria-current="page"] { background: var(--ink); color: var(--panel); }
+
+/* ---------- State pages ---------- */
+body.state-page { grid-template-columns: 1fr; }
+.state-main { display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
+.map-wrap { position: relative; min-height: 0; }
+.data { padding: 22px 24px; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); }
+.data h2 { margin: 0 0 6px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; }
+.note { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.note code { font-size: 0.85em; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.stat { border: 1px solid var(--line); border-top: 5px solid var(--c, var(--ink)); border-radius: 8px; padding: 10px 12px; background: var(--paper); }
+.stat b { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); }
+td { padding: 4px 8px; border-bottom: 1px solid var(--line); }
+td button {
+  font: inherit; font-weight: 600; color: inherit; background: none; cursor: pointer;
+  border: 0; border-left: 5px solid var(--c); padding: 8px 10px; text-align: left; width: 100%;
+}
+td button:hover, td button[aria-current="true"] { background: var(--paper); }
+
+@media (max-width: 760px) {
+  .sections { padding: 10px 12px; gap: 6px; overflow-x: auto; display: flex; }
+  .sections a { flex: 1 0 auto; padding: 8px 12px; font-size: 0.9rem; }
+  body.state-page { height: auto; min-height: 100%; display: block; }
+  .state-main { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
+  .data { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Mexico | Forest Health in the Southern Rocky Mountains</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌲</text></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="state-page">
+<header class="top">
+  <h1><a href="index.html">Forest Health in the Southern Rocky Mountains</a></h1>
+  <p>Beetle-affected stands, burn areas and monitoring sites</p>
+</header>
+<nav class="sections" aria-label="State pages"><a href="arizona.html">Arizona</a><a href="colorado.html">Colorado</a><a href="new-mexico.html" aria-current="page">New Mexico</a><a href="utah.html">Utah</a><a href="wyoming.html">Wyoming</a></nav>
+<main class="state-main">
+  <div class="map-wrap"><div id="map" role="application" aria-label="Interactive map of New Mexico"></div></div>
+  <section class="data" aria-labelledby="state-name">
+    <h2 id="state-name">New Mexico</h2>
+    <p class="note">Select a row or a map pin to see a site. Sample entries are placeholders: replace them with your data in the <code>STATE</code> block of this file.</p>
+    <div class="stats" id="stats"></div>
+    <table>
+      <thead><tr><th scope="col">Site</th><th scope="col">Category</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ============ EDIT THIS SECTION ============ */
+const STATE = {
+  name: "New Mexico",
+  center: [34.4, -106.1],
+  zoom: 6,
+  sites: [
+    { name: "Jemez Mountains", lat: 35.8500, lng: -106.6000, category: "Burn area", desc: "Placeholder: replace with your data." },
+    { name: "Sangre de Cristo Mountains", lat: 35.8000, lng: -105.7000, category: "Monitoring site", desc: "Placeholder: replace with your data." },
+    { name: "Gila National Forest", lat: 33.3000, lng: -108.3000, category: "Burn area", desc: "Placeholder: replace with your data." },
+    { name: "Lincoln National Forest", lat: 33.4000, lng: -105.7000, category: "Beetle-affected", desc: "Placeholder: replace with your data." }
+  ]
+};
+/* ============================================ */
+</script>
+<script src="state.js"></script>
+</body>
+</html>
