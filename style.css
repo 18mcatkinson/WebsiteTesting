@@ -181,3 +181,5 @@ td button:hover, td button[aria-current="true"] { background: var(--paper); }
   .overview .map-wrap { order: 0; }
   .overview .text-panel { order: 1; border-right: 0; border-top: 1px solid var(--line); overflow: visible; padding: 20px 16px; }
 }
+
+.swatch.poly { background: rgba(46, 139, 61, 0.2); border: 2px solid #000; }

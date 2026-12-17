@@ -23,7 +23,7 @@
     <p>Placeholder text. Add background on the main threats, such as bark beetle outbreaks, wildfire and drought, and how the sites on the map were chosen.</p>
     <p>Placeholder text. Add data sources, the time period covered, and contact or citation information.</p>
     <h3>Map key</h3>
-    <ul class="legend" id="legend"></ul>
+    <ul class="legend"><li><span class="swatch poly" aria-hidden="true"></span>Southern Rockies (Level III ecoregion)</li></ul>
   </section>
   <div class="map-wrap">
     <div id="map" role="application" aria-label="Interactive map of the Southern Rocky Mountains"></div>
@@ -31,37 +31,11 @@
   </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="ecoregions.js"></script>
 <script>
 /* ============ EDIT THIS SECTION ============ */
-// Categories: color + symbol (color-blind-friendly; symbols back up the colors)
-const CATEGORIES = {
-  "Beetle-affected": { color: "#c24e00", symbol: "▲" },
-  "Burn area":       { color: "#5e3a28", symbol: "■" },
-  "Monitoring site": { color: "#1b6f8a", symbol: "●" }
-};
-// Placeholder sites for the whole region. Replace with your own data.
-const SITES = [
-  { name: "Kaibab Plateau", lat: 36.5000, lng: -112.2000, category: "Monitoring site" },
-  { name: "Mogollon Rim", lat: 34.4000, lng: -111.0000, category: "Beetle-affected" },
-  { name: "White Mountains", lat: 33.8000, lng: -109.3000, category: "Burn area" },
-  { name: "Pinaleño Mountains", lat: 32.7000, lng: -109.8000, category: "Monitoring site" },
-  { name: "Rocky Mountain National Park", lat: 40.3400, lng: -105.6800, category: "Monitoring site" },
-  { name: "Cameron Peak area", lat: 40.6000, lng: -105.7500, category: "Burn area" },
-  { name: "Pike National Forest", lat: 39.0000, lng: -105.2000, category: "Beetle-affected" },
-  { name: "San Juan Mountains", lat: 37.8000, lng: -107.7000, category: "Beetle-affected" },
-  { name: "Jemez Mountains", lat: 35.8500, lng: -106.6000, category: "Burn area" },
-  { name: "Sangre de Cristo Mountains", lat: 35.8000, lng: -105.7000, category: "Monitoring site" },
-  { name: "Gila National Forest", lat: 33.3000, lng: -108.3000, category: "Burn area" },
-  { name: "Lincoln National Forest", lat: 33.4000, lng: -105.7000, category: "Beetle-affected" },
-  { name: "Fishlake National Forest", lat: 38.5000, lng: -111.7500, category: "Monitoring site" },
-  { name: "Uinta Mountains", lat: 40.7000, lng: -110.0000, category: "Beetle-affected" },
-  { name: "Dixie National Forest", lat: 37.6000, lng: -112.8000, category: "Burn area" },
-  { name: "Manti-La Sal National Forest", lat: 39.2000, lng: -111.4000, category: "Monitoring site" },
-  { name: "Medicine Bow National Forest", lat: 41.3000, lng: -106.2000, category: "Beetle-affected" },
-  { name: "Bridger-Teton National Forest", lat: 43.5000, lng: -110.5000, category: "Monitoring site" },
-  { name: "Shoshone National Forest", lat: 44.4000, lng: -109.5000, category: "Burn area" },
-  { name: "Bighorn National Forest", lat: 44.6000, lng: -107.2000, category: "Monitoring site" }
-];
+// Polygon style: black border, green interior with 80% transparency (fillOpacity = 1 - 0.80)
+const POLY_STYLE = { color: "#000000", weight: 1.5, opacity: 1, fillColor: "#2e8b3d", fillOpacity: 0.2 };
 /* ============================================ */
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -72,28 +46,19 @@ const streets = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 19, attribution: "Tiles &copy; Esri"
 });
-L.control.layers({ Streets: streets, Satellite: satellite }, null, { position: "topleft" }).addTo(map);
+
+const ecoregion = L.geoJSON(ECOREGION, {
+  style: POLY_STYLE,
+  onEachFeature: (f, layer) => layer.bindPopup(
+    `<strong>${esc(f.properties.name)}</strong><br>Level III ecoregion ${esc(f.properties.code)}<br>${esc(f.properties.region)}`)
+}).addTo(map);
+
+L.control.layers({ Streets: streets, Satellite: satellite }, { "Southern Rockies ecoregion": ecoregion }, { position: "topleft" }).addTo(map);
 L.control.scale({ imperial: true }).addTo(map);
 
-SITES.forEach(s => {
-  const c = CATEGORIES[s.category];
-  L.marker([s.lat, s.lng], {
-    title: s.name,
-    icon: L.divIcon({
-      className: "",
-      html: `<div class="pin" style="--c:${c.color}"><span aria-hidden="true">${c.symbol}</span></div>`,
-      iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -28]
-    })
-  }).addTo(map).bindPopup(`<strong>${esc(s.name)}</strong><br>${esc(s.category)}`);
-});
-
-document.getElementById("legend").innerHTML = Object.entries(CATEGORIES).map(([n, c]) =>
-  `<li><span class="swatch" style="--c:${c.color}" aria-hidden="true">${c.symbol}</span>${n}</li>`).join("");
-
-const bounds = L.latLngBounds(SITES.map(s => [s.lat, s.lng]));
-const fit = () => map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 8, duration: 0.8 });
-document.getElementById("fit").onclick = fit;
-map.fitBounds(bounds, { padding: [50, 50], maxZoom: 8 });
+const bounds = ecoregion.getBounds();
+document.getElementById("fit").onclick = () => map.flyToBounds(bounds, { padding: [30, 30], duration: 0.8 });
+map.fitBounds(bounds, { padding: [30, 30] });
 </script>
 </body>
 </html>
